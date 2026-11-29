@@ -49,6 +49,7 @@ pub mod classifier;
 pub mod commands;
 pub mod ecosystem;
 pub mod ecosystem_model;
+pub mod execution;
 pub mod embedding;
 pub mod events;
 pub mod features;
@@ -132,6 +133,12 @@ pub use safety::{SafetyGate, SafetyLevel, SafetyPolicy, SafetyRule, SafetyVerdic
 
 // Telemetry
 pub use telemetry::{TelemetryBus, TelemetryEvent};
+
+// Adaptive execution (strategy selection; provider-agnostic)
+pub use execution::{
+    candidates_for, select_strategy, ExecutionPlan, ExecutionPolicy, ObjectiveRequirements,
+    SelectionFailure, StrategyCandidate, StrategyKind,
+};
 
 // Providers (model backends, RPC, etc.)
 pub use providers::{ProviderKind, ProviderConfig};
